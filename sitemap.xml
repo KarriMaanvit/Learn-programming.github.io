@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://frontedge.pages.dev/index.html</loc>
+    <priority>1.0</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://frontedge.pages.dev/about.html</loc>
+    <priority>0.9</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://frontedge.pages.dev/services.html</loc>
+    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://frontedge.pages.dev/login.html</loc>
+    <priority>0.8</priority>
+    <changefreq>never</changefreq>
+  </url>
+  <url>
+    <loc>https://frontedge.pages.dev/dashboard.html</loc>
+    <priority>0.7</priority>
+    <changefreq>never</changefreq>
+  </url>
+  <url>
+    <loc>https://frontedge.pages.dev/contact.html</loc>
+    <priority>0.85</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+</urlset>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Sign in to FrontEdge or create a new account to start learning frontend development for free and save your progress.">
+  <meta name="theme-color" content="#060814">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles-fix.css">
+  <title>Sign In — FrontEdge</title>
+  <style>
+    :root{--bg:#060814;--panel:rgba(255,255,255,0.03);--accent:#00f0ff;--accent2:#8a2be2;--muted:#9aa8bd;--transition:all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{min-height:100%;background:linear-gradient(135deg,#02030a 0%,#061022 60%);color:#e6f7ff;font-family:Inter,Segoe UI,Arial,sans-serif;scroll-behavior:smooth}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:18px 36px;position:sticky;top:0;z-index:1000;background:rgba(2,3,10,0.95);border-bottom:1px solid var(--accent2)}
+    .brand{font-weight:800;color:var(--accent);transition:var(--transition);cursor:pointer}
+    .brand:hover{text-shadow:0 0 10px var(--accent);transform:scale(1.05)}
+    .container{max-width:420px;margin:80px auto;padding:28px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.03);animation:slideInUp 0.5s cubic-bezier(0.25,0.46,0.45,0.94)}
+    @keyframes slideInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    h1{font-size:28px;font-weight:700;color:white;margin-bottom:14px}
+    label{display:block;color:var(--muted);margin-top:12px;font-weight:600;font-size:14px}
+    input{width:100%;padding:12px;margin-top:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);color:white;transition:var(--transition);font-size:14px}
+    input:focus{outline:none;border-color:var(--accent);background:rgba(138,43,226,0.1);box-shadow:0 0 12px rgba(0,240,255,0.2)}
+    .row{display:flex;gap:12px;align-items:center;margin-top:14px}
+    .btn{display:inline-block;padding:11px 14px;border-radius:10px;border:none;font-weight:700;cursor:pointer;transition:var(--transition)}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#051218;box-shadow:0 4px 12px rgba(0,240,255,0.3)}
+    .btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,240,255,0.4)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--muted)}
+    .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+    .help{color:var(--muted);font-size:13px;margin-top:10px}
+    .msg{margin-top:10px;padding:12px;border-radius:8px;display:none;font-weight:500}
+    .msg.error{background:rgba(255,182,182,0.15);color:#ffc2c2;border:1px solid rgba(255,100,100,0.3)}
+    .msg.success{background:rgba(198,255,208,0.15);color:#a8ffb8;border:1px solid rgba(100,255,150,0.3)}
+    .small{font-size:13px;color:var(--muted);margin-top:12px}
+    footer{border-top:1px solid var(--accent2);padding:30px 20px;text-align:center;background:rgba(2,3,10,0.7);color:var(--muted);font-size:13px;margin-top:60px}
+  </style>
+</head>
+<body>
+
+  <nav class="nav"><div class="brand">FrontEdge</div><div style="color:var(--muted)">Free frontend learning</div></nav>
+
+  <main class="container">
+    <h1>Sign in or Register</h1>
+
+    <form id="authForm" onsubmit="return false;">
+      <label for="email">Email</label>
+      <input id="email" type="email" required placeholder="you@youremail.com">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" required placeholder="Choose a secure password">
+
+      <div class="row">
+        <button type="button" id="loginBtn" class="btn primary">Sign In</button>
+        <button type="button" id="registerBtn" class="btn ghost">Register</button>
+      </div>
+
+      <div id="error" class="msg error" role="alert"></div>
+      <div id="success" class="msg success" role="status"></div>
+
+      <div class="small">Demo account: <strong>demo@frontedge.test</strong> / <strong>Pass123</strong></div>
+    </form>
+  </main>
+
+  <script>
+    // Simple client-side auth for demo purposes only.
+    const loginBtn = document.getElementById('loginBtn');
+    const regBtn = document.getElementById('registerBtn');
+    const emailEl = document.getElementById('email');
+    const passEl = document.getElementById('password');
+    const errorEl = document.getElementById('error');
+    const successEl = document.getElementById('success');
+
+    function getUsers(){ try{ return JSON.parse(localStorage.getItem('fe_users')||'{}') }catch(e){ return {} } }
+    function saveUsers(u){ localStorage.setItem('fe_users',JSON.stringify(u)) }
+
+    // ensure demo user exists
+    const users = getUsers();
+    if(!users['demo@frontedge.test']){ users['demo@frontedge.test'] = { password: 'Pass123' }; saveUsers(users); }
+
+    function showError(msg){ errorEl.style.display='block'; errorEl.textContent=msg; successEl.style.display='none'; }
+    function showSuccess(msg){ successEl.style.display='block'; successEl.textContent=msg; errorEl.style.display='none'; }
+
+    loginBtn.addEventListener('click', ()=>{
+      const email = (emailEl.value||'').trim();
+      const pass = (passEl.value||'').trim();
+      if(!email||!pass){ showError('Please fill in both fields'); return }
+      const users = getUsers();
+      if(users[email] && users[email].password === pass){
+        localStorage.setItem('fe_currentUser', email);
+        showSuccess('Login successful — redirecting...');
+        setTimeout(()=> location.href = 'dashboard.html', 700);
+      } else { showError('Invalid credentials. Try registering or use demo account.'); }
+    });
+
+    // Password strength indicator
+    function getPasswordStrength(pass) {
+      let strength = 0;
+      if(pass.length >= 8) strength++;
+      if(pass.length >= 12) strength++;
+      if(/[a-z]/.test(pass) && /[A-Z]/.test(pass)) strength++;
+      if(/\d/.test(pass)) strength++;
+      if(/[^a-zA-Z0-9]/.test(pass)) strength++;
+      return Math.min(strength, 4);
+    }
+
+    // Email validation
+    function validateEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    // Real-time password strength display
+    passEl.addEventListener('input', function() {
+      const strength = getPasswordStrength(this.value);
+      const strengthLabels = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
+      const strengthColors = ['#ff6b6b', '#ffa94d', '#ffd43b', '#69db7c', '#00f0ff'];
+      
+      if(this.value.length > 0) {
+        this.style.borderColor = strengthColors[strength];
+        this.style.boxShadow = `0 0 12px ${strengthColors[strength]}40`;
+      }
+    });
+
+    // Real-time email validation
+    emailEl.addEventListener('input', function() {
+      if(this.value && !validateEmail(this.value)) {
+        this.style.borderColor = '#ff6b6b';
+        this.style.backgroundColor = 'rgba(255,107,107,0.1)';
+      } else if(this.value) {
+        this.style.borderColor = 'rgba(0,240,255,0.5)';
+        this.style.backgroundColor = 'rgba(138,43,226,0.1)';
+      }
+    });
+
+    regBtn.addEventListener('click', ()=>{
+      const email = (emailEl.value||'').trim();
+      const pass = (passEl.value||'').trim();
+      if(!email||!pass){ showError('Please fill in both fields'); return }
+      if(!validateEmail(email)){ showError('Please enter a valid email address'); return }
+      if(pass.length < 6){ showError('Password must be 6+ characters'); return }
+      if(getPasswordStrength(pass) < 2){ showError('Password is too weak. Add uppercase, numbers, or symbols'); return }
+      const users = getUsers();
+      if(users[email]){ showError('This email is already registered.'); return }
+      users[email] = { password: pass }; saveUsers(users);
+      localStorage.setItem('fe_currentUser', email);
+      showSuccess('Registered and signed in — redirecting...');
+      setTimeout(()=> location.href = 'dashboard.html', 700);
+    });
+  </script>
+
+<script>
+  if('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(()=>console.warn('SW registration failed'));
+  }
+</script>
+</body>
+</html>

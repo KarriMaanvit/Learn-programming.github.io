@@ -1,0 +1,31 @@
+/* Quick visual-fix override for FrontEdge — hides accidental white overlays and forces site theme */
+:root{
+  --fix-bg: linear-gradient(90deg,#071029 0%, #001a33 100%);
+  --fix-color: #e6f7ff;
+}
+html,body{
+  background: var(--fix-bg) !important;
+  color: var(--fix-color) !important;
+}
+/* Hide common overlay/backdrop classes that might be left visible */
+.overlay, .backdrop, .modal-backdrop, .glass, .white-shade, .loading-overlay {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+/* Force panels to use dark panel backgrounds */
+.panel, .card, .course, .container, .wrap, .hero, aside, header {
+  background: rgba(255,255,255,0.02) !important;
+  border-color: rgba(138,43,226,0.06) !important;
+}
+/* Remove inline white backgrounds that may be applied */
+[style*="#fff"], [style*="background: #fff"], [style*="background-color: #fff"], [style*="background: white"], [style*="background-color: white"]{
+  background: transparent !important;
+}
+/* Ensure text remains visible */
+*:not(button):not(.btn){ color: var(--fix-color) !important; }
+
+/* Small utility: lower z-index for unexpected overlays */
+[style*="z-index"]{ z-index: auto !important; }
+
+/* End of quick visual-fix */

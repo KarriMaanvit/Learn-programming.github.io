@@ -1,0 +1,21 @@
+{
+  "name": "FrontEdge",
+  "short_name": "FrontEdge",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#061022",
+  "theme_color": "#061022",
+  "description": "FrontEdge — free frontend learning: HTML, CSS, JS, React, and projects.",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

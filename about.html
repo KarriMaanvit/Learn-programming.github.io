@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Learn about FrontEdge - a free, project-based frontend learning platform built to help beginners master web development from the ground up.">
+  <meta name="theme-color" content="#0a0e27">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles-fix.css">
+  <style>
+    :root{--accent:#00f0ff;--muted:#9aa8bd;--accent-2:#8a2be2;--transition:all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{min-height:100%;background:linear-gradient(180deg,#02030a,#061022);color:#eafcff;font-family:Inter,Segoe UI,Arial,sans-serif;scroll-behavior:smooth}
+    .wrap{max-width:1100px;margin:36px auto;padding:12px}
+    nav{display:flex;justify-content:space-between;padding:12px 0;position:sticky;top:0;z-index:1000;background:rgba(2,3,10,0.95);border-bottom:1px solid var(--accent-2)}
+    .brand{font-weight:800;color:var(--accent);transition:var(--transition);cursor:pointer}
+    .brand:hover{text-shadow:0 0 10px var(--accent);transform:scale(1.05)}
+    .panel{background:rgba(255,255,255,0.02);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);transition:var(--transition)}
+    .panel:hover{background:rgba(138,43,226,0.1);border-color:var(--accent-2);box-shadow:0 8px 20px rgba(138,43,226,0.15)}
+    h1{color:var(--accent);font-size:48px;font-weight:900;letter-spacing:-0.5px}
+    h2{color:var(--accent);transition:var(--transition)}
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:12px}
+    .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .member{padding:12px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border-left:4px solid var(--accent);transition:var(--transition);cursor:pointer}
+    .member:hover{background:linear-gradient(180deg,rgba(138,43,226,0.15),transparent);border-left-color:var(--accent-2);transform:translateX(6px);box-shadow:0 6px 16px rgba(138,43,226,0.2)}
+    .muted{color:var(--muted)}
+    .timeline{margin-top:12px;color:var(--muted)}
+    footer{border-top:1px solid var(--accent-2);padding:30px 20px;text-align:center;background:rgba(2,3,10,0.7);color:var(--muted);font-size:13px;margin-top:40px}
+    ul,ol{line-height:1.8}
+    @media (max-width:900px){h1{font-size:36px}.grid{grid-template-columns:1fr}}
+    @media (max-width:720px){h1{font-size:28px}.grid{grid-template-columns:1fr}.team{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav><div class="brand">FrontEdge</div><div style="color:var(--muted)">Open frontend education</div></nav>
+
+    <div class="panel">
+      <h1>Our Mission</h1>
+      <p class="muted" style="margin-top:8px">We make frontend development simple, practical and free. Learn by building real projects and ship work you can show.</p>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2 style="color:var(--accent)">What We Teach</h2>
+        <ul class="muted" style="margin-top:8px;line-height:1.6">
+          <li>Semantic HTML & Accessibility</li>
+          <li>Responsive CSS (Flexbox, Grid)</li>
+          <li>Modern JavaScript and Tooling</li>
+          <li>Frameworks and State Management (React)</li>
+          <li>Practical Projects & Deployments</li>
+        </ul>
+        <div class="timeline">
+          <h3 style="color:var(--accent);margin-top:12px">Roadmap</h3>
+          <ol class="muted" style="margin-left:18px;margin-top:8px">
+            <li>HTML → CSS → JavaScript</li>
+            <li>React & Component Design</li>
+            <li>Build Projects → Deploy</li>
+          </ol>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <h2 style="color:var(--accent)">Our Team</h2>
+        <div class="team" style="margin-top:12px">
+          <div class="member"><strong>John Developer</strong><div class="muted">Founder & Lead Instructor</div></div>
+          <div class="member"><strong>Sarah Code</strong><div class="muted">Curriculum & UX</div></div>
+          <div class="member"><strong>Mike Backend</strong><div class="muted">Mentor & Deployments</div></div>
+        </div>
+      </aside>
+    </div>
+    <footer>&copy; 2024 FrontEdge. Open frontend education. | <a href="index.html">Home</a> • <a href="services.html">Courses</a> • <a href="contact.html">Contact</a></footer>
+  </div>
+<script>
+  if('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(()=>console.warn('SW registration failed'));
+  }
+</script>
+</body>
+</html>

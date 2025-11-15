@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Browse FrontEdge courses - learn HTML, CSS, JavaScript, React, and more with free project-based lessons from beginner to advanced levels.">
+  <meta name="theme-color" content="#061022">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles-fix.css">
+  <title>Courses — FrontEdge</title>
+  <style>
+    :root{--bg:#061022;--panel:rgba(255,255,255,0.02);--accent:#00f0ff;--accent2:#8a2be2;--muted:#9aa8bd;--transition:all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{min-height:100%;background:linear-gradient(180deg,#02030a,#061022);color:#eafcff;font-family:Inter,Segoe UI,Arial,sans-serif;scroll-behavior:smooth}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:18px 36px;position:sticky;top:0;z-index:1000;background:rgba(2,3,10,0.95);border-bottom:1px solid var(--accent2)}
+    .brand{font-weight:800;color:var(--accent);transition:var(--transition);cursor:pointer}
+    .brand:hover{text-shadow:0 0 10px var(--accent);transform:scale(1.05)}
+    .wrap{max-width:1100px;margin:36px auto;padding:12px}
+    header{padding:22px;border-radius:12px;background:var(--panel);border:1px solid rgba(255,255,255,0.03);transition:var(--transition)}
+    header:hover{background:rgba(138,43,226,0.05);border-color:var(--accent2)}
+    h1{font-size:48px;font-weight:900;color:var(--accent);letter-spacing:-0.5px}
+    .tools{display:flex;gap:12px;margin-top:12px}
+    .search{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);color:#eafcff;transition:var(--transition);font-size:14px}
+    .search:focus{outline:none;border-color:var(--accent);background:rgba(138,43,226,0.1);box-shadow:0 0 12px rgba(0,240,255,0.2)}
+    #levelFilter{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);color:#eafcff;border:1px solid rgba(255,255,255,0.08);transition:var(--transition);cursor:pointer;font-weight:600}
+    #levelFilter:focus{outline:none;border-color:var(--accent);box-shadow:0 0 12px rgba(0,240,255,0.2)}
+    #levelFilter:hover{border-color:var(--accent2)}
+    .courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+    .card{padding:16px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border-left:4px solid var(--accent2);transition:var(--transition);cursor:pointer;border:1px solid rgba(138,43,226,0.3)}
+    .card:hover{background:rgba(138,43,226,0.12);border-left-color:var(--accent);transform:translateY(-6px);box-shadow:0 12px 32px rgba(138,43,226,0.25)}
+    .card h3{color:var(--accent);margin-bottom:6px;font-size:16px;font-weight:700}
+    .meta{color:var(--muted);font-size:13px}
+    .actions{margin-top:12px;display:flex;gap:8px;align-items:center}
+    .btn{padding:10px 16px;border-radius:10px;border:none;cursor:pointer;font-weight:700;transition:var(--transition);font-size:13px}
+    .btn.enroll{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#061218;box-shadow:0 4px 12px rgba(0,240,255,0.3)}
+    .btn.enroll:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,240,255,0.4)}
+    .btn.login{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--muted);transition:var(--transition)}
+    .btn.login:hover{border-color:var(--accent);color:var(--accent)}
+    .badge{display:inline-block;background:rgba(138,43,226,0.2);padding:6px 10px;border-radius:999px;color:var(--accent);font-weight:700;font-size:11px;border:1px solid var(--accent2)}
+    footer{border-top:1px solid var(--accent2);padding:30px 20px;text-align:center;background:rgba(2,3,10,0.7);color:var(--muted);font-size:13px;margin-top:40px}
+    @media(max-width:900px){h1{font-size:36px}.courses{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:720px){h1{font-size:28px}.tools{flex-direction:column}.courses{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <nav class="nav"><div class="brand">FrontEdge</div><div style="color:var(--muted)">Courses • Free</div></nav>
+
+  <div class="wrap">
+    <header>
+      <h1 style="color:var(--accent)">Courses Catalog</h1>
+      <p style="color:var(--muted);margin-top:8px">Choose a path and build projects. Enroll to save progress (demo localStorage).</p>
+      <div class="tools">
+        <input id="search" class="search" placeholder="Search courses, e.g. 'React'">
+        <select id="levelFilter" style="padding:10px;border-radius:10px;background:transparent;color:#eafcff;border:1px solid rgba(255,255,255,0.04)">
+          <option value="">All levels</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </div>
+    </header>
+
+    <div id="courses" class="courses"></div>
+  </div>
+
+  <script>
+    const COURSES = [
+      {id:'html',title:'HTML & Semantic Markup',level:'Beginner',hours:10,desc:'Structure accessible web pages.'},
+      {id:'css',title:'CSS: Layouts & Responsive',level:'Beginner',hours:18,desc:'Flexbox, Grid, responsive techniques.'},
+      {id:'js',title:'JavaScript: From Basics to ES6+',level:'Intermediate',hours:40,desc:'Core JS, DOM, async patterns.'},
+      {id:'react',title:'React: Build Interactive UIs',level:'Intermediate',hours:35,desc:'Components, hooks, routing.'},
+      {id:'node',title:'Node & Express: APIs',level:'Advanced',hours:45,desc:'Server-side JS, REST APIs.'},
+      {id:'fullstack',title:'Full Stack Projects',level:'Advanced',hours:60,desc:'End-to-end applications.'}
+    ];
+
+    function getEnroll(){try{return JSON.parse(localStorage.getItem('fe_enroll')||'{}')}catch(e){return {}}}
+    function saveEnroll(e){localStorage.setItem('fe_enroll',JSON.stringify(e))}
+    function currentUser(){return localStorage.getItem('fe_currentUser')}
+
+    function render(list){
+      const container = document.getElementById('courses'); container.innerHTML='';
+      const enroll = getEnroll(); const me = currentUser();
+      list.forEach(c=>{
+        const el=document.createElement('div'); el.className='card';
+        el.innerHTML = `<h3>${c.title}</h3><div class="meta">${c.level} • ${c.hours} hrs</div><p style="color:var(--muted);margin-top:8px">${c.desc}</p>`;
+        const actions=document.createElement('div'); actions.className='actions';
+        const badge=document.createElement('span'); badge.className='badge'; badge.textContent=c.level;
+        const btn=document.createElement('button');
+        if(me){ const mine=(enroll[me]||[]).includes(c.id); btn.className= mine? 'btn login' : 'btn enroll'; btn.textContent = mine? 'Enrolled' : 'Enroll'; btn.onclick = ()=>{ enroll[me]=enroll[me]||[]; if(!enroll[me].includes(c.id)) enroll[me].push(c.id); saveEnroll(enroll); renderFiltered(); };
+        } else { btn.className='btn login'; btn.textContent='Sign in to Enroll'; btn.onclick = ()=> location.href='login.html'; }
+        actions.appendChild(badge); actions.appendChild(btn); el.appendChild(actions); container.appendChild(el);
+      })
+    }
+
+    function renderFiltered(){
+      const q=(document.getElementById('search')?.value||'').trim().toLowerCase();
+      const level=document.getElementById('levelFilter')?.value || '';
+      let list = COURSES.filter(c=> (c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q)) );
+      if(level) list = list.filter(c=>c.level===level);
+      render(list);
+    }
+
+    document.getElementById('search').addEventListener('input', renderFiltered);
+    document.getElementById('levelFilter').addEventListener('change', renderFiltered);
+    renderFiltered();
+    
+    // Add staggered animation to cards
+    const originalRender = window.render || render;
+    window.render = function(list) {
+      originalRender(list);
+      setTimeout(() => {
+        const cards = document.querySelectorAll('.card');
+        cards.forEach((card, i) => {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(10px)';
+          setTimeout(() => {
+            card.style.transition = 'all 0.4s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          }, i * 50);
+        });
+      }, 0);
+    };
+
+    // Keyboard shortcuts for search
+    document.addEventListener('keydown', (e) => {
+      if((e.ctrlKey || e.metaKey) && e.key === 'f') {
+        e.preventDefault();
+        document.getElementById('search').focus();
+      }
+      if(e.key === 'Escape') {
+        document.getElementById('search').value = '';
+        document.getElementById('levelFilter').value = '';
+        renderFiltered();
+      }
+    });
+  </script>
+<script>
+  if('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(()=>console.warn('SW registration failed'));
+  }
+</script>
+</body>
+</html>
